@@ -18,7 +18,6 @@ import android.widget.SeekBar
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
-import kotlin.math.max
 
 class FloatingPanelService : Service() {
     private lateinit var windowManager: WindowManager
@@ -91,7 +90,7 @@ class FloatingPanelService : Service() {
             progress = 150
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                 override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
-                    valueLabel.text = "Value: ${max(1, progress)}"
+                    valueLabel.text = "Value: ${progress.coerceAtLeast(1)}"
                     if (fromUser) saveValue()
                 }
                 override fun onStartTrackingTouch(seekBar: SeekBar?) {}
